@@ -74,7 +74,10 @@ public final class RecipesVoidNexusUpgradePreview {
             infinityWand(),
             plate(Materials.Neutronium, 64),
             ItemList.Electric_Piston_UHV.get(8),
-            exactAmount(4, ThEApi.instance().blocks().EssentiaProvider.getStack()),
+            exactAmount(
+                4,
+                ThEApi.instance()
+                    .blocks().EssentiaProvider.getStack()),
             modItem("ThaumicHorizons", "transductionAmplifier", 4, 0),
             block(ConfigBlocks.blockStoneDevice, 5, 1));
         add(
@@ -122,7 +125,7 @@ public final class RecipesVoidNexusUpgradePreview {
             modItem("Automagy", "focusCrafting", 1, 0));
         add(
             9,
-            "生物活性晶圆×32；海珀珍锭×32；生物细胞×128；血液注射机×1；改版符文矩阵×1",
+            "生物活性晶圆×32；海珀珍锭×32；生物细胞×128；血液转化器×1；改版符文矩阵×1",
             ItemList.Circuit_Wafer_Bioware.get(32),
             RecipeStacks.gtppComponent(32, STANDALONE.HYPOGEN, ComponentTypes.INGOT),
             exactAmount(128, ItemList.Circuit_Chip_Biocell.get(1)),
@@ -175,7 +178,10 @@ public final class RecipesVoidNexusUpgradePreview {
             "时空锭×32；凝聚态探测器×3；创造源质元件×3；充能超立方体×3",
             ingot(Materials.SpaceTime, 32),
             CustomItemList.Hatch_BEC_CondensateDetector.get(3),
-            exactAmount(3, ThEApi.instance().items().EssentiaCell_Creative.getStack()),
+            exactAmount(
+                3,
+                ThEApi.instance()
+                    .items().EssentiaCell_Creative.getStack()),
             ItemList.EnergisedTesseract.get(3));
         add(
             16,
@@ -269,7 +275,10 @@ public final class RecipesVoidNexusUpgradePreview {
             UpgradeMaterial.exact(ItemRefer.Compassline_Casing_UXV.get(1)),
             UpgradeMaterial.exact(manifested(OrePrefixes.plateSuperdense, 1)),
             UpgradeMaterial.exact(RecipeStacks.exact(1, NHItemList.StargateShieldingFoil.item, 0)),
-            UpgradeMaterial.oreDictionary("circuitUXV", ItemList.Circuit_CosmicMainframe.get(4)));
+            UpgradeMaterial.oreDictionary(
+                OrePrefixes.circuit.get(Materials.UXV)
+                    .toString(),
+                ItemList.Circuit_CosmicMainframe.get(4)));
         OTHTechnology.LOG.info("[VoidNexus] Resolved {} upgrade material lists.", COSTS.size());
     }
 
@@ -282,10 +291,7 @@ public final class RecipesVoidNexusUpgradePreview {
         inputs.add(UpgradeMaterial.exact(ingot(Materials.Hexanite, 1)));
         inputs.add(UpgradeMaterial.exact(shirabon(2)));
         inputs.add(UpgradeMaterial.exact(manifested(OrePrefixes.ingot, 3)));
-        addRequirements(
-            id,
-            materialText + "；咒源玄晶锭×1；调律源金锭×2；具象化灵能锭×3",
-            inputs.toArray(new UpgradeMaterial[0]));
+        addRequirements(id, materialText + "；咒源玄晶锭×1；调律源金锭×2；具象化灵能锭×3", inputs.toArray(new UpgradeMaterial[0]));
     }
 
     private static UpgradeMaterial[] exactRequirements(ItemStack... stacks) {
@@ -315,8 +321,9 @@ public final class RecipesVoidNexusUpgradePreview {
 
         List<String> description = new ArrayList<>();
         description.add(
-            StatCollector.translateToLocal("tc.research_name." + VoidNexusUpgrade.byId(id)
-                .getResearchKey()));
+            StatCollector.translateToLocal(
+                "tc.research_name." + VoidNexusUpgrade.byId(id)
+                    .getResearchKey()));
         for (UpgradeMaterial material : requestedInputs) {
             if (material.oreName != null) {
                 description.add(StatCollector.translateToLocal("oth.recipe.void_nexus_upgrades.any_uxv"));
@@ -363,7 +370,7 @@ public final class RecipesVoidNexusUpgradePreview {
         }
 
         private boolean isValid() {
-            return !GTUtility.isStackInvalid(template) && template.stackSize > 0;
+            return matches(template);
         }
 
         private ItemStack previewStack() {

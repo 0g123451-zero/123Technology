@@ -140,6 +140,7 @@ public class OTEVoidNexusMatrix extends OTHTTMultiMachineBaseEM
     private static final char[] TIERED_SLOT_SYMBOLS = { 'C', 'D', 'E', 'G', 'H' };
     private static final int INPUT_BUS_MIN = 1;
     private static final int ROUND_TICKS = VoidNexusCalculator.BURN_TICKS;
+    private static final long POWER_OUTPUT_MULTIPLIER = 2L;
     private static final int STAR_ROUND_TICKS = 72_000;
     private static final long UNIFIED_PARALLEL = 2_000_000L;
     private static final int BLOOD_PER_TICK = 1_440;
@@ -638,9 +639,9 @@ public class OTEVoidNexusMatrix extends OTHTTMultiMachineBaseEM
         if (hasUpgrade(WHISPER_OF_VOID) && hasStargateCoreCrystal() && u26BonusPercent > 0) {
             power *= 1.0D + u26BonusPercent / 100.0D;
         }
-        // Catalyst penalties are intentionally the final multiplier in the calculation chain.
         power *= activeCatalystMultiplier;
-        return (long) Math.min(Long.MAX_VALUE, Math.floor(power));
+        long generatedEUt = (long) Math.floor(power);
+        return safeMultiply(generatedEUt, POWER_OUTPUT_MULTIPLIER);
     }
 
     private void accumulateRuntimeBonuses() {
